@@ -312,7 +312,7 @@ jobs:
           rename_apk() {
             local src="$apk_dir/$1" suffix="$2"
             test -f "$src"
-            mv "$src" "$apk_dir/MD3Music-${ver}${suffix}.apk"
+            mv "$src" "$apk_dir/KUNO-${ver}${suffix}.apk"
           }
           rename_apk app-arm64-v8a-lite-release.apk       "-standard-arm64-v8a"
           rename_apk app-armeabi-v7a-lite-release.apk     "-armeabi-v7a"
@@ -366,10 +366,10 @@ jobs:
 
           ver="${{ steps.version.outputs.version }}"
           # 产物已在上一步改为 ASCII 发布名（规则与本文件 Rename 步骤同步）
-          std64_apk="$apk_dir/MD3Music-${ver}-standard-arm64-v8a.apk"
-          std32_apk="$apk_dir/MD3Music-${ver}-armeabi-v7a.apk"
-          am_apk="$apk_dir/MD3Music-${ver}-apple-music-arm64-v8a.apk"
-          tv32_apk="$apk_dir/MD3Music-${ver}-tv-armeabi-v7a.apk"
+          std64_apk="$apk_dir/KUNO-${ver}-standard-arm64-v8a.apk"
+          std32_apk="$apk_dir/KUNO-${ver}-armeabi-v7a.apk"
+          am_apk="$apk_dir/KUNO-${ver}-apple-music-arm64-v8a.apk"
+          tv32_apk="$apk_dir/KUNO-${ver}-tv-armeabi-v7a.apk"
 
           apk_id() { "$aapt2" dump badging "$1" | sed -n "s/^package: name='\([^']*\)'.*/\1/p"; }
           native_code() { "$aapt2" dump badging "$1" | sed -n "s/^native-code: //p"; }
@@ -582,17 +582,17 @@ jobs:
           fi
 
           {
-            echo "## MD3Music v${VERSION}"
+            echo "## KUNO v${VERSION}"
             echo ""
             echo "_Built: $(date -u '+%Y-%m-%d %H:%M UTC')_"
             echo ""
             echo "### Downloads"
-            echo "- **MD3Music-${VERSION}-standard-arm64-v8a.apk** — 标准版 · Impeller（推荐）"
-            echo "- **MD3Music-${VERSION}-armeabi-v7a.apk** — 标准版 · Skia（老设备）"
-            echo "- **MD3Music-${VERSION}-apple-music-arm64-v8a.apk** — 随身听兼容版 · Vivo 原子随身听 · Impeller（包名 \`com.apple.android.music\`，不含 3D 封面）"
-            echo "- **MD3Music-${VERSION}-tv-armeabi-v7a.apk** — TV 版 · Android TV 32 位 · Skia（适用于老旧电视盒子）"
+            echo "- **KUNO-${VERSION}-standard-arm64-v8a.apk** — 标准版 · Impeller（推荐）"
+            echo "- **KUNO-${VERSION}-armeabi-v7a.apk** — 标准版 · Skia（老设备）"
+            echo "- **KUNO-${VERSION}-apple-music-arm64-v8a.apk** — 随身听兼容版 · Vivo 原子随身听 · Impeller（包名 \`com.apple.android.music\`，不含 3D 封面）"
+            echo "- **KUNO-${VERSION}-tv-armeabi-v7a.apk** — TV 版 · Android TV 32 位 · Skia（适用于老旧电视盒子）"
             echo "- **md3music-windows-${VERSION}.zip** — Windows 便携版 · 解压后运行 \`md3music.exe\`，自带 VC++ 运行库"
-            echo "- **MD3Music-${VERSION}-symbols.zip** — （普通用户无需下载）混淆符号表：仅供开发者用 \`flutter symbolize\` 还原崩溃堆栈，需与同版本 APK 配套"
+            echo "- **KUNO-${VERSION}-symbols.zip** — （普通用户无需下载）混淆符号表：仅供开发者用 \`flutter symbolize\` 还原崩溃堆栈，需与同版本 APK 配套"
             echo ""
             echo "### 更新内容 (${RANGE:-最近 20 条})"
             echo ""
@@ -658,8 +658,8 @@ jobs:
             ls -lh build/symbols-pack/mapping/
           fi
           cd build
-          zip -qr "MD3Music-${{ steps.version.outputs.version }}-symbols.zip" symbols-pack
-          ls -lh "MD3Music-${{ steps.version.outputs.version }}-symbols.zip"
+          zip -qr "KUNO-${{ steps.version.outputs.version }}-symbols.zip" symbols-pack
+          ls -lh "KUNO-${{ steps.version.outputs.version }}-symbols.zip"
 
       # ============================================================
       # 8. 创建/更新 GitHub Release（仅在 tag 真实存在时执行）
@@ -670,14 +670,14 @@ jobs:
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: MD3Music v${{ steps.version.outputs.version }}
+          name: KUNO v${{ steps.version.outputs.version }}
           body: ${{ steps.changelog.outputs.body }}
           draft: false
           prerelease: false
           append_body: false  # 默认行为：用自动生成的 changelog 替换 release 描述
           files: |
-            build/app/outputs/flutter-apk/*MD3Music-*.apk
-            build/MD3Music-*-symbols.zip
+            build/app/outputs/flutter-apk/*KUNO-*.apk
+            build/KUNO-*-symbols.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -687,7 +687,7 @@ jobs:
           name: md3music-apk-${{ steps.version.outputs.version }}
           path: |
             build/app/outputs/flutter-apk/*.apk
-            build/MD3Music-*-symbols.zip
+            build/KUNO-*-symbols.zip
           if-no-files-found: error
           retention-days: 30
 

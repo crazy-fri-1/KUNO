@@ -37,7 +37,7 @@ void main() {
         Uri.parse('https://cmtimgbssdl.cloud.kugou.com/a/photo.jpg?x=1'),
         now,
       );
-      expect(name, matches(RegExp(r'^MD3Music_20260930_142530_[0-9a-f]{4}\.jpg$')));
+      expect(name, matches(RegExp(r'^KUNO_20260930_142530_[0-9a-f]{4}\.jpg$')));
     });
 
     test('png/gif/webp 保留扩展名', () {
@@ -194,14 +194,14 @@ void main() {
       expect(calls, isEmpty);
     });
 
-    test('空白文件名回退 MD3Music.png', () async {
+    test('空白文件名回退 KUNO.png', () async {
       await ImageGallerySaver.saveImageBytesToGallery(
         Uint8List.fromList([7]),
         fileName: '   ',
         tempDir: () async => tempDir,
       );
       final args = Map<Object?, Object?>.from(calls.single.arguments as Map);
-      expect(args['fileName'], 'MD3Music.png');
+      expect(args['fileName'], 'KUNO.png');
     });
   });
 }

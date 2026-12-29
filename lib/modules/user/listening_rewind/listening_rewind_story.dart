@@ -314,7 +314,7 @@ class _RewindStoryState extends State<_RewindStory>
       if (!mounted) return;
       final result = await ShareCardExporter.sharePng(
         bytes,
-        fileName: 'MD3Music_年度回顾_${_rangeLabel}_当前页',
+        fileName: 'KUNO_年度回顾_${_rangeLabel}_当前页',
         text: '我的 $_rangeLabel 收听回顾',
         sharePositionOrigin: _rectOf(_shareButtonKey.currentContext),
       );

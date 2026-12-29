@@ -5542,7 +5542,7 @@ ListenableBuilder(
         if (kTvBuild)
           AppSwitchTile(
             title: const Text('Apple Music 播放页'),
-            subtitle: const Text('关闭使用 MD3Music 播放页'),
+            subtitle: const Text('关闭使用 MD3 风格播放页'),
             value: _useAmStylePlayer,
             onChanged: (v) {
               setState(() => _useAmStylePlayer = v);
@@ -6767,7 +6767,7 @@ ListenableBuilder(
     switch (source) {
       case FontSource.system:
       case FontSource.bundled: // 已废弃（内置 SimHei 已移除），等同 system
-        return Platform.isWindows ? '默认（内置 MD3MusicSans）' : '系统默认（手机字体优先）';
+        return Platform.isWindows ? '默认（内置字体）' : '系统默认（手机字体优先）';
       case FontSource.custom:
         return '自定义字体';
     }
@@ -6811,7 +6811,7 @@ ListenableBuilder(
                       : Icons.radio_button_unchecked,
                   color: Theme.of(ctx).colorScheme.primary,
                 ),
-                title: Text(Platform.isWindows ? '默认（内置 MD3MusicSans）' : '系统默认'),
+                title: Text(Platform.isWindows ? '默认（内置字体）' : '系统默认'),
                 onTap: () async {
                   await themeProvider.setFontSource(FontSource.system);
                   if (ctx.mounted) Navigator.pop(ctx);
@@ -8890,7 +8890,7 @@ ListenableBuilder(
                             ? '检查并下载 Windows 更新'
                             : '有新版 v$pendingVersion 可用，点击更新'))
                 : pendingVersion.isEmpty
-                ? 'https://github.com/zzyoxml/md3Music/releases'
+                ? 'https://github.com/crazy-fri-1/KUNO/releases'
                 : '有新版 v$pendingVersion 可用，点击前往下载',
           ),
           leading: const Icon(Icons.system_update_outlined),
@@ -8908,9 +8908,9 @@ ListenableBuilder(
                     ? _checkWindowsUpdateManually
                     : _openReleasesUrl),
         ),
-        // search: 官网 官方网站 主页 网站
+        // search: 发布页 发布 下载 网站
         ListTile(
-          title: const Text('官网'),
+          title: const Text('发布页'),
           subtitle: const Text(updateOfficialWebsiteUrl),
           leading: const Icon(Icons.language),
           trailing: const Icon(Icons.open_in_new, size: 18),
@@ -9037,7 +9037,7 @@ ListenableBuilder(
           onTap: () {
             showLicensePage(
               context: context,
-              applicationName: 'MD3Music',
+              applicationName: 'KUNO',
               applicationVersion: _appVersion.isEmpty
                   ? kBuildAppVersion
                   : _appVersion,
@@ -9049,7 +9049,7 @@ ListenableBuilder(
   }
 
   Future<void> _openReleasesUrl() async {
-    const url = 'https://github.com/zzyoxml/md3Music/releases';
+    const url = 'https://github.com/crazy-fri-1/KUNO/releases';
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -9181,7 +9181,7 @@ ListenableBuilder(
       children: [
         _buildStyleCard(
           colorScheme: colorScheme,
-          title: 'MD3Music',
+          title: 'MD3',
           subtitle: 'Material 3 风格',
           isSelected: !_useAmStylePlayer,
           onTap: () {

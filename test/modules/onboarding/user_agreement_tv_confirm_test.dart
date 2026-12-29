@@ -75,6 +75,6 @@ void main() {
       reason: '按下确认应自动补勾，视为同意协议',
     );
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool('user_agreement_accepted_v1'), isTrue);
+    expect(prefs.getBool('user_agreement_accepted_v2'), isTrue);
   });
 }

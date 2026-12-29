@@ -416,7 +416,7 @@ class MD3MusicMediaSessionService : MediaSessionService(), AudioPlayer.ActiveMed
                         nm?.createNotificationChannel(
                             android.app.NotificationChannel(
                                 DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID,
-                                "MD3Music",
+                                "KUNO",
                                 android.app.NotificationManager.IMPORTANCE_MIN,
                             )
                         )
@@ -429,7 +429,7 @@ class MD3MusicMediaSessionService : MediaSessionService(), AudioPlayer.ActiveMed
                         DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID
                     )
                         .setSmallIcon(R.drawable.ic_launcher_monochrome)
-                        .setContentTitle("MD3Music")
+                        .setContentTitle("KUNO")
                         .setShowWhen(false)
                         .build()
                 )

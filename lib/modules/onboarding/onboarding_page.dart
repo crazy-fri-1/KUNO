@@ -32,7 +32,7 @@ class _OnboardingPageState extends State<OnboardingPage>
   int _currentPage = 0;
   late final AnimationController _pageAnimController;
 
-  /// 播放器风格选择：false = MD3Music，true = AppleMusic（默认）。
+  /// 播放器风格选择：false = MD3 风格，true = AppleMusic（默认）。
   bool _useAmStylePlayer = true;
 
   @override
@@ -164,7 +164,7 @@ class _OnboardingPageState extends State<OnboardingPage>
           Padding(
             padding: const EdgeInsets.only(left: AppSpacing.lg),
             child: Text(
-              'MD3Music',
+              'KUNO',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -664,7 +664,7 @@ class _OnboardingPageState extends State<OnboardingPage>
           const Gap(AppSpacing.lg),
           _buildStyleCard(
             colorScheme: colorScheme,
-            title: 'MD3Music',
+            title: 'MD3',
             subtitle: 'Material 3 风格',
             isSelected: !_useAmStylePlayer,
             onTap: () => setState(() => _useAmStylePlayer = false),

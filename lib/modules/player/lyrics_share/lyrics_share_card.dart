@@ -1102,7 +1102,7 @@ class ShareCardBrand extends StatelessWidget {
         ShareCardAppIcon(size: 26, fallbackColor: foreground),
         const SizedBox(width: 8),
         Text(
-          'MD3Music',
+          'KUNO',
           style: TextStyle(
             color: foreground,
             fontSize: 13,

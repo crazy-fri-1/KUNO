@@ -159,7 +159,7 @@ class _SecurityNoticePageState extends State<SecurityNoticePage>
                           icon: Icons.verified_outlined,
                           title: '下载渠道安全',
                           lines: const [
-                            '请务必在 GitHub zzyoxml/MD3Music 开源仓库或者官网等可信渠道下载安装。',
+                            '请务必在 GitHub crazy-fri-1/KUNO 开源仓库的 Releases 页面等可信渠道下载安装。',
                             '请勿下载非可信渠道版本，切勿到第三方下载，避免下载到恶意程序。',
                           ],
                           // 骗子话术单独强调：这是本页唯一需要"看错就吃亏"的一条。

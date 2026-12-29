@@ -313,7 +313,7 @@ function Show-UpdateResult([string]$Message, [bool]$Failed) {
     $Notice = New-Object System.Windows.Forms.NotifyIcon
     $Notice.Icon = if ($Failed) { [System.Drawing.SystemIcons]::Error } else { [System.Drawing.SystemIcons]::Information }
     $Notice.Visible = $true
-    $Notice.ShowBalloonTip(5000, 'MD3Music 更新', $Message, [System.Windows.Forms.ToolTipIcon]::Info)
+    $Notice.ShowBalloonTip(5000, 'KUNO 更新', $Message, [System.Windows.Forms.ToolTipIcon]::Info)
     Start-Sleep -Seconds 6
     $Notice.Dispose()
   } catch { Write-UpdateLog "系统通知不可用：$($_.Exception.Message)" }

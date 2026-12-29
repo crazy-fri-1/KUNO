@@ -292,7 +292,7 @@ class _LyricsSharePageState extends State<LyricsSharePage> {
       );
       final path = await ShareCardExporter.savePng(
         bytes,
-        fileName: 'MD3Music_$_songLabel',
+        fileName: 'KUNO_$_songLabel',
       );
       if (!mounted) return;
       if (path != null) {
@@ -317,7 +317,7 @@ class _LyricsSharePageState extends State<LyricsSharePage> {
       if (!mounted) return;
       final result = await ShareCardExporter.sharePng(
         bytes,
-        fileName: 'MD3Music_$_songLabel',
+        fileName: 'KUNO_$_songLabel',
         text: _songLabel,
         sharePositionOrigin: origin,
       );

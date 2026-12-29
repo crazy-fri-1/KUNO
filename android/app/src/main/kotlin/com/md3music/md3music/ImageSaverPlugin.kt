@@ -20,7 +20,7 @@ import java.io.FileInputStream
  *
  * Dart 侧先把图片下载到应用临时目录，再调 saveImage(path, fileName)：
  * - API 29+（Android 10，分区存储）：写入 MediaStore.Images，
- *   RELATIVE_PATH = Pictures/MD3Music，**不需要任何运行时权限**；
+ *   RELATIVE_PATH = Pictures/KUNO，**不需要任何运行时权限**；
  *   先 IS_PENDING=1 写完再置 0，避免相册扫到半张图；写失败必须 delete 占位行。
  * - API < 29：写入 Environment.getExternalStoragePublicDirectory(Pictures)/MD3Music。
  *   WRITE_EXTERNAL_STORAGE 在 API 28 及以下是安装期 normal 权限（manifest 已声明），
@@ -32,7 +32,7 @@ class ImageSaverPlugin(private val context: Context) {
 
     companion object {
         private const val CHANNEL_NAME = "com.md3music.md3music/image_saver"
-        private const val ALBUM_NAME = "MD3Music"
+        private const val ALBUM_NAME = "KUNO"
         private const val FALLBACK_NAME = "image.jpg"
         private const val MAX_NAME_LENGTH = 60
 

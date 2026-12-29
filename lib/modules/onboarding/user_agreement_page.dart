@@ -13,10 +13,12 @@ import '../player/car_mode_panel.dart';
 
 /// 用户协议页（首次启动展示）。
 ///
-/// 协议正文以静态文本形式内嵌（参考第三方音乐客户端「Hydrogen」协议结构
-/// 改写为 MD3Music 版本），底部追加 [disclaimerUrl] 链接指向项目根目录的
-/// `DISCLAIMER.md`，用户点击后通过 [showDisclaimerDialog] 在弹窗中展示。
+/// 协议正文以静态文本形式内嵌，底部 [disclaimerUrl] 指向当前 KUNO 仓库的
+/// `DISCLAIMER.md`，用户点击后通过 [showDisclaimerDialog] 在弹窗中查看摘要。
 class UserAgreementPage extends StatefulWidget {
+  static const String disclaimerUrl =
+      'https://github.com/crazy-fri-1/KUNO/blob/main/DISCLAIMER.md';
+
   /// 同意后回调（首次启动时跳转到首页，已同意过则不展示）。
   final VoidCallback onAgreed;
 
@@ -39,8 +41,7 @@ class UserAgreementPage extends StatefulWidget {
   @override
   State<UserAgreementPage> createState() => _UserAgreementPageState();
 
-  /// 弹出免责声明全文（Markdown 原文）。在 GitHub 仓库中访问
-  /// `https://github.com/zzyoxml/md3Music/blob/arch-local-first/DISCLAIMER.md` 可看完整版。
+  /// 弹出免责声明摘要；完整版链接统一指向 KUNO main 分支。
   static Future<void> showDisclaimerDialog(BuildContext context) {
     return showDialog<void>(
       context: context,
@@ -48,17 +49,20 @@ class UserAgreementPage extends StatefulWidget {
         title: const Text('免责声明'),
         content: const SingleChildScrollView(
           child: Text(
-            '感谢你关注 MD3Music。在下载、安装或使用本软件之前，请仔细阅读以下条款。\n\n'
-            '一、本应用 MD3Music 是由开发者 zzyoxml 个人独立维护的开源音乐播放器，'
-            '不是酷狗音乐的官方软件，也未获得酷狗音乐及其母公司的官方授权、认可或赞助。\n\n'
-            '二、本软件所有的音乐播放链接、歌词文本、专辑封面、歌单数据等，'
-            '均通过调用网络上酷狗音乐公开的 公开 API 接口获取 获取。'
-            '以上所有数据的知识产权与版权，均归原始权利人所有。\n\n'
-            '三、MD3Music 本身不搭建任何音乐缓存服务器，也不提供任何盗版音乐下载源。'
-            '软件仅充当"浏览器"角色，在用户本地展示公开数据。\n\n'
-            '四、本应用从未收集任何用户隐私数据，所有操作产生的数据都保留在用户本地。\n\n'
-            '五、该软件仅供交流学习，严禁用于商业用途，请于下载后的 24 小时内卸载。\n\n'
-            '完整版请访问：\nhttps://github.com/zzyoxml/md3Music/blob/arch-local-first/DISCLAIMER.md',
+            '感谢你关注 KUNO。在下载、安装或使用本软件之前，请仔细阅读以下条款。\n\n'
+            '一、项目来源：KUNO 基于开源项目 MD3Music（原作者 zzyoxml，'
+            'https://github.com/zzyoxml/md3Music）复刻并二次开发修改，并非完全从零原创。\n\n'
+            '二、非官方性质：KUNO 不是酷狗音乐或酷狗概念版的官方软件，'
+            '未获得酷狗及其母公司的官方授权、认可或赞助。\n\n'
+            '三、内容与版权：播放链接、歌词、封面、歌单等均通过酷狗相关接口获取，'
+            '版权归原作者所有。KUNO 不搭建公开音频曲库、不提供盗版下载源。\n\n'
+            '四、隐私与数据：登录凭证和应用设置保存在本机；访问酷狗上游接口时，'
+            '上游仍会接收账号、设备标识、IP 等请求信息。清除数据可能导致本地数据丢失。\n\n'
+            '五、使用风险：第三方接口调用和账号登录可能触发验证码、限流或平台风控。'
+            '软件按“原样”提供，开发者不保证接口持续可用，也不对账号异常、数据丢失或功能中断承担赔偿责任。\n\n'
+            '六、许可边界：代码按 AGPL-3.0 开源；酷狗商标、接口商业使用权和音乐内容不在该开源授权范围内。'
+            '严禁盗版分发、批量爬取和侵权用途。\n\n'
+            '完整版请访问：\n${UserAgreementPage.disclaimerUrl}',
           ),
         ),
         actions: [
@@ -66,10 +70,7 @@ class UserAgreementPage extends StatefulWidget {
             onPressed: () {
               Navigator.of(ctx).pop();
               Clipboard.setData(
-                const ClipboardData(
-                  text:
-                      'https://github.com/zzyoxml/md3Music/blob/rust-local-two/DISCLAIMER.md',
-                ),
+                const ClipboardData(text: UserAgreementPage.disclaimerUrl),
               );
             },
             child: const Text('复制完整版链接'),
@@ -90,8 +91,8 @@ class _UserAgreementPageState extends State<UserAgreementPage>
   bool _agreed = true;
 
   /// SharedPreferences key：标记用户已同意协议。
-  /// 设置后下次冷启动不再展示。
-  static const String _kAcceptedKey = 'user_agreement_accepted_v1';
+  /// 条款更新到 KUNO 版后升为 v2，使老用户升级后重新确认一次。
+  static const String _kAcceptedKey = 'user_agreement_accepted_v2';
 
   @override
   void initState() {
@@ -191,29 +192,38 @@ class _UserAgreementPageState extends State<UserAgreementPage>
                       const SizedBox(height: 12),
                       _Clause(
                         index: '一、',
-                        text: '本应用"MD3Music"是作为个人兴趣业余开发，不具有任何商业行为。',
+                        text:
+                            '本应用 KUNO 基于开源项目 MD3Music（原作者 zzyoxml）复刻并二次开发修改，源代码按 AGPL-3.0 协议发布；KUNO 是非官方第三方客户端。',
                       ),
                       _Clause(
                         index: '二、',
                         text:
-                            '本应用不是破解工具，仅是一个简化的浏览器。相关付费内容仍需对应平台会员身份/购买，本应用不提供任何付费内容。',
+                            '本应用不是破解工具或官方客户端，未获得酷狗官方授权。相关会员权益、音质与内容可用性以酷狗平台实际返回和账号权益为准。',
                       ),
                       _Clause(
                         index: '三、',
-                        text: '本应用中相关资源、音乐的版权归酷狗原公司及原创作者所有。本应用不对其中的内容负责。',
+                        text:
+                            '音乐、歌词、封面、歌单等资源的版权归酷狗平台、唱片公司及原作者等权利人所有；本应用不搭建公开音频曲库、不提供盗版下载源。',
                       ),
                       _Clause(
                         index: '四、',
                         text:
-                            '本应用从未收集任何用户隐私数据。应用内所有内容直接请求酷狗官方接口，所有操作产生的数据都保留在用户本地',
+                            '登录凭证与应用设置保存在本机。访问酷狗上游接口时，上游仍会接收账号、设备标识、IP 等必要请求信息；请妥善保护账号安全。',
                       ),
                       _Clause(
                         index: '五、',
-                        text: '如果用户不再需要使用本应用，可以随时通过设备的应用管理功能将其卸载。',
+                        text:
+                            '第三方接口调用、设备注册或登录可能触发验证码、限流或平台风控。软件按“原样”提供，接口变动或政策调整可能导致功能随时失效。',
                       ),
                       _Clause(
                         index: '六、',
-                        text: '该软件仅供交流学习，严禁用于商业用途，请于下载后的 24 小时内卸载。',
+                        text:
+                            '请勿将本应用用于批量爬取、盗版传播、商业倒卖或其他侵权违法用途；代码本身的许可权利按 AGPL-3.0 执行，酷狗商标、接口和音乐内容不在开源授权范围内。',
+                      ),
+                      _Clause(
+                        index: '七、',
+                        text:
+                            '因账号异常、数据丢失、服务中断或不当使用造成的后果由使用者自行承担。若不同意本协议或不再需要本应用，请停止使用并卸载。',
                       ),
                       const SizedBox(height: 16),
                       // 底部超链接：免责声明

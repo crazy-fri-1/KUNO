@@ -92,7 +92,7 @@ class _HomePageState extends State<HomePage> {
     final bool frost = !glassAppBarFloats() && frostAppBarFloats(context);
     final double topInset = frost ? glassTopContentInset(context) : 0;
     final Widget title = Text(
-      'MD3Music',
+      'KUNO',
       style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
     );
     final List<Widget> actions = [

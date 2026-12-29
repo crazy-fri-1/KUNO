@@ -42,11 +42,11 @@ class GithubReleaseClient implements ReleaseSource {
           );
 
   /// 检测目标（唯一来源；换仓库只改这两行）
-  static const String owner = 'zzyoxml';
-  static const String repo = 'md3Music';
+  static const String owner = 'crazy-fri-1';
+  static const String repo = 'KUNO';
 
   /// GitHub 要求 User-Agent 非空，显式声明产品标识避免被拒。
-  static const String userAgent = 'MD3Music';
+  static const String userAgent = 'KUNO';
 
   static final Uri apiLatestUri = Uri.parse(
     'https://api.github.com/repos/$owner/$repo/releases/latest',

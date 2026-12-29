@@ -12,10 +12,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 
-REPO = "zzyoxml/md3Music"
+REPO = "crazy-fri-1/KUNO"
 HISTORY = Path("assets/star-history.json")
 OUTPUT = Path("assets/star-trend.svg")
-USER_AGENT = "md3music-star-trend-updater/2.0"
+USER_AGENT = "kuno-star-trend-updater/2.0"
 MAX_DAYS = 90
 
 
@@ -208,7 +208,7 @@ def make_svg(points: list[dict[str, int | str]]) -> str:
 
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-  <title id="title">MD3Music Star 趋势</title>
+  <title id="title">KUNO Star 趋势</title>
   <desc id="desc">截至 {latest_date}，当前 Stars {last:,}，首尾差值 {delta_text}，共 {len(points)} 个快照。悬停曲线可查看每日数据。</desc>
   <style>
     text {{ font-family: Arial, 'Microsoft YaHei', sans-serif; fill: #e7e7e9; }}

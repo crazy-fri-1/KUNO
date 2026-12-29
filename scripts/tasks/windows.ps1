@@ -633,7 +633,7 @@ namespace $launcherNamespace {
       string appPath = Path.Combine(appDir, "md3Music.exe");
       if (args.Length == 1 && args[0] == "--md3-portable-check") return File.Exists(appPath) ? 0 : 2;
       if (!File.Exists(appPath)) {
-        MessageBox(IntPtr.Zero, "App\\md3Music.exe was not found. Please check the portable package.", "MD3Music", 0x10);
+        MessageBox(IntPtr.Zero, "App\\md3Music.exe was not found. Please check the portable package.", "KUNO", 0x10);
         return 2;
       }
 
@@ -641,18 +641,18 @@ namespace $launcherNamespace {
       uint build = GetOsBuild();
       if (build != 0 && build < kMinBuild) {
         MessageBox(IntPtr.Zero,
-            "MD3Music 便携版需要 Windows 10 1703（build 15063）或更高版本。\n"
+            "KUNO 便携版需要 Windows 10 1703（build 15063）或更高版本。\n"
             + "当前系统 build " + build + " 缺少应用依赖的系统组件，无法启动。\n\n"
             + "Windows 10 1703 之前的版本（如 1607 / LTSB 2016）不再受支持。",
-            "MD3Music 需要更高版本的 Windows", 0x10);
+            "KUNO 需要更高版本的 Windows", 0x10);
         return 3;
       }
       if (!HasRequiredApiSets()) {
         MessageBox(IntPtr.Zero,
-            "MD3Music 便携版缺少系统组件：\n" + kApiSetProbe + "\n\n"
+            "KUNO 便携版缺少系统组件：\n" + kApiSetProbe + "\n\n"
             + "这通常表示系统版本过低（低于 Windows 10 1703），或系统组件被精简。\n"
             + "请升级 Windows 或换用完整的系统镜像后重试。",
-            "MD3Music 缺少系统组件", 0x10);
+            "KUNO 缺少系统组件", 0x10);
         return 3;
       }
 

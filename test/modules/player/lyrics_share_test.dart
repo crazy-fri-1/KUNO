@@ -665,7 +665,7 @@ void main() {
       expect(find.text('周杰伦'), findsOneWidget);
       expect(find.text('故事的小黄花'), findsOneWidget);
       expect(findTextIgnoringLineBreaks('从出生那年就飘着'), findsOneWidget);
-      expect(find.text('MD3Music'), findsOneWidget);
+      expect(find.text('KUNO'), findsOneWidget);
       expect(find.byType(ShareCardAppIcon), findsOneWidget);
       expect(find.byType(ShareCardShapes), findsNothing);
       expect(
@@ -816,7 +816,7 @@ void main() {
             reason: '$background $shape 缺少歌词',
           );
           expect(
-            find.text('MD3Music'),
+            find.text('KUNO'),
             findsOneWidget,
             reason: '$background $shape 缺少品牌胶囊',
           );

@@ -164,10 +164,10 @@ class McpService extends ChangeNotifier {
       registry.confirmations = _confirmations;
       registry.confirmationEnabled = settings.requireConfirm;
       final dispatcher = McpDispatcher(
-        serverName: 'MD3Music',
+        serverName: 'KUNO',
         serverVersion: '5.7.0',
         tools: registry,
-        instructions: 'MD3Music 播放器控制接口。先调用 md3_search_songs 获取 hash，'
+        instructions: 'KUNO 播放器控制接口。先调用 md3_search_songs 获取 hash，'
             '再用 md3_play_song 播放；读状态用 md3_get_player_state。',
         resources: buildMcpResources(control: _playerControl, library: _library),
         prompts: buildMcpPrompts(),

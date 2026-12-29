@@ -1,11 +1,11 @@
 {
-    "name": "md3Music",
-    "short_name": "md3Music",
+    "name": "KUNO",
+    "short_name": "KUNO",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "KUNO - Material 3 第三方音乐客户端",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

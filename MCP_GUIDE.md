@@ -1,6 +1,6 @@
-# MD3Music AI 代理接口（MCP）使用指南
+# KUNO AI 代理接口（MCP）使用指南
 
-> 适用版本：MD3Music 5.7.0+（内置 MCP Server；v1 落地于 2026-09-27，v2 能力扩展于 2026-10-03）
+> 适用版本：KUNO（内置 MCP Server 的版本；上游自 MD3Music 5.7.0 起提供该能力）（内置 MCP Server；v1 落地于 2026-09-27，v2 能力扩展于 2026-10-03）
 > 配套实施计划：`docs/superpowers/plans/2026-09-27-mcp-agent-bridge.md`（v1）、
 > `docs/superpowers/plans/2026-10-03-mcp-capability-expansion.md`（v2，44 个工具 + resources/prompts/会话）
 
@@ -8,7 +8,7 @@
 
 ## 1. 这是什么
 
-MD3Music 内置了一个 **MCP（Model Context Protocol）服务端**。开启后，任何支持 MCP 的 AI 客户端
+KUNO 内置了一个 **MCP（Model Context Protocol）服务端**。开启后，任何支持 MCP 的 AI 客户端
 （Claude Desktop / Claude Code / Cursor / Cherry Studio 等）都能以**语义级工具**直接操作你的播放器：
 搜歌、读播放状态、取歌词、播放/暂停/切歌/跳转/调音量。
 
@@ -134,7 +134,7 @@ curl -s -m 10 http://<手机IP>:17888/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}'
 ```
 
-返回 `serverInfo.name = "MD3Music"` 即为打通。
+返回 `serverInfo.name = "KUNO"` 即为打通。
 
 ---
 

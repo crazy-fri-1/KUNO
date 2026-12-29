@@ -176,7 +176,7 @@ class Md3LyricPreferencesPanel extends StatelessWidget {
       case Md3LyricFontSource.system:
       case Md3LyricFontSource.bundled: // 已废弃（内置 SimHei 已移除），等同 system
         // Windows 的 system 档走便携包内置 MD3MusicSans 字体（见 Md3LyricPreferences）。
-        return Platform.isWindows ? '默认（内置 MD3MusicSans）' : '系统默认（手机字体优先）';
+        return Platform.isWindows ? '默认（内置字体）' : '系统默认（手机字体优先）';
       case Md3LyricFontSource.custom:
         return '自定义字体';
     }
@@ -210,10 +210,10 @@ class Md3LyricPreferencesPanel extends StatelessWidget {
                       : Icons.radio_button_unchecked,
                   color: Theme.of(ctx).colorScheme.primary,
                 ),
-                title: Text(Platform.isWindows ? '默认（内置 MD3MusicSans）' : '系统默认'),
+                title: Text(Platform.isWindows ? '默认（内置字体）' : '系统默认'),
                 subtitle: Text(
                   Platform.isWindows
-                      ? '使用应用内置的 MD3MusicSans 字体（推荐）'
+                      ? '使用应用内置默认字体（推荐）'
                       : '使用手机系统字体（推荐）',
                 ),
                 onTap: () async {
@@ -272,7 +272,7 @@ class Md3LyricPreferencesPanel extends StatelessWidget {
     showToast(
       loaded
           ? '已应用自定义字体到 MD3 歌词'
-          : '字体加载失败，已降级为${Platform.isWindows ? "内置 MD3MusicSans 字体" : "系统字体"}',
+          : '字体加载失败，已降级为${Platform.isWindows ? "内置默认字体" : "系统字体"}',
       long: true,
     );
   }

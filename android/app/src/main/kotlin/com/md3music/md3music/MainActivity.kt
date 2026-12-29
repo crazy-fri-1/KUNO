@@ -2009,7 +2009,7 @@ class MainActivity : FlutterActivity() {
                         MCP_NOTIFY_CHANNEL_ID,
                         "MCP 调用结果",
                         NotificationManager.IMPORTANCE_DEFAULT,
-                    ).apply { description = "外部 AI 客户端调用 MD3Music MCP 工具的结果通知" }
+                    ).apply { description = "外部 AI 客户端调用 KUNO MCP 工具的结果通知" }
                 )
             }
         }

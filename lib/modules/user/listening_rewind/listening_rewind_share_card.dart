@@ -138,7 +138,7 @@ class RewindShareCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'MD3Music',
+                        'KUNO',
                         style: textTheme.labelLarge?.copyWith(
                           color: Colors.white,
                         ),
@@ -291,7 +291,7 @@ class _RewindShareSheetState extends State<_RewindShareSheet> {
       if (!mounted) return;
       final result = await ShareCardExporter.sharePng(
         bytes,
-        fileName: 'MD3Music_年度回顾_$_label',
+        fileName: 'KUNO_年度回顾_$_label',
         text: '我的 $_label 收听回顾',
         sharePositionOrigin: _rectOf(_shareButtonKey.currentContext),
       );

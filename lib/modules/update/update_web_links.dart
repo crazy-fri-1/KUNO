@@ -5,7 +5,9 @@ import 'github_release_client.dart';
 
 const updateProjectUrl =
     'https://github.com/${GithubReleaseClient.owner}/${GithubReleaseClient.repo}';
-const updateOfficialWebsiteUrl = 'https://md3music.ccwu.cc/';
+
+/// 当前项目的 GitHub Releases 发布页（不再使用上游官网域名）。
+const updateOfficialWebsiteUrl = '$updateProjectUrl/releases';
 
 /// 网页下载是应用内更新之外的备用入口，交给系统默认浏览器处理。
 Future<void> openUpdateWebPage(String url) async {

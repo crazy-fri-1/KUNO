@@ -47,7 +47,7 @@ class ImageGallerySaver {
     'bmp',
   };
 
-  /// 生成相册文件名：`MD3Music_20260930_142530_a1b2.jpg`。
+  /// 生成相册文件名：`KUNO_20260930_142530_a1b2.jpg`。
   ///
   /// 时间戳保证可读，URL 哈希补 4 位十六进制避免同秒同名碰撞。
   static String imageFileNameFor(Uri url, DateTime now) {
@@ -63,7 +63,7 @@ class ImageGallerySaver {
     final stamp = '${now.year}${two(now.month)}${two(now.day)}_'
         '${two(now.hour)}${two(now.minute)}${two(now.second)}';
     final salt = url.path.hashCode.toUnsigned(32).toRadixString(16).padLeft(8, '0');
-    return 'MD3Music_${stamp}_${salt.substring(salt.length - 4)}.$ext';
+    return 'KUNO_${stamp}_${salt.substring(salt.length - 4)}.$ext';
   }
 
   /// 下载图片字节；失败一律抛 [ImageSaveException]。
@@ -137,7 +137,7 @@ class ImageGallerySaver {
     if (bytes.isEmpty) throw const ImageSaveException('图片内容为空');
     if (bytes.length > maxBytes) throw const ImageSaveException('图片过大');
     final dir = await (tempDir ?? getTemporaryDirectory)();
-    final safeName = fileName.trim().isEmpty ? 'MD3Music.png' : fileName.trim();
+    final safeName = fileName.trim().isEmpty ? 'KUNO.png' : fileName.trim();
     final file = File('${dir.path}${Platform.pathSeparator}$safeName');
     // 同上下载链路：原生异步复制，调用返回后不立即删除临时文件。
     try {

@@ -54,7 +54,7 @@ void main() {
     expect(find.textContaining('本地仅存储登录凭证'), findsOneWidget);
 
     // 下载渠道：GitHub 仓库 / 官网 + 第三方恶意程序 + 付费骗局
-    expect(find.textContaining('zzyoxml/MD3Music'), findsOneWidget);
+    expect(find.textContaining('crazy-fri-1/KUNO'), findsOneWidget);
     expect(find.textContaining('请勿下载非可信渠道版本'), findsOneWidget);
     expect(find.textContaining('避免下载到恶意程序'), findsOneWidget);
     expect(find.textContaining('如果你是付费下载的，那你被骗了'), findsOneWidget);
@@ -103,7 +103,7 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('security_notice_accepted_v1'), isTrue);
     // 关键：不能顺手把协议也标成已同意，否则用户永远看不到协议正文
-    expect(prefs.getBool('user_agreement_accepted_v1'), isNull);
+    expect(prefs.getBool('user_agreement_accepted_v2'), isNull);
     expect(await isSecurityNoticeAccepted(), isTrue);
   });
 

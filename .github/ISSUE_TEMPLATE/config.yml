@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: 💬 使用疑问与讨论
-    url: https://github.com/zzyoxml/md3Music/discussions
-    about: 请勿使用 Issue 提问，如有使用疑问请前往 Discussions 讨论。
+    url: https://github.com/crazy-fri-1/KUNO/issues
+    about: 如有使用疑问，请在当前仓库提交 Issue 并在标题中注明“使用咨询”。

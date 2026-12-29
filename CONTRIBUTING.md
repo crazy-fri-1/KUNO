@@ -1,11 +1,11 @@
 # 贡献指南（Contributing）
 
-感谢你愿意帮助改进 MD3Music！为了让问题能被高效定位和修复，请先阅读本指南。
+感谢你愿意帮助改进 KUNO！为了让问题能被高效定位和修复，请先阅读本指南。
 
 ## 交流渠道
 
-- **使用疑问 / 讨论**：请在 [Discussions](https://github.com/zzyoxml/md3Music/discussions) 发帖，不要用 Issue 提问。
-- **Bug / 缺陷报告**：请使用 [Issue 模板](https://github.com/zzyoxml/md3Music/issues) 提交，模板会自动引导你填写必要信息。
+- **使用疑问 / 讨论**：请前往 [KUNO Issues](https://github.com/crazy-fri-1/KUNO/issues) 提交，并在标题中注明“使用咨询”。
+- **Bug / 缺陷报告**：请使用 [Issue 模板](https://github.com/crazy-fri-1/KUNO/issues) 提交，模板会自动引导你填写必要信息。
 
 ## 提交 Bug 报告前
 

@@ -143,7 +143,7 @@ class _WindowsUpdateDialogState extends State<_WindowsUpdateDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('MD3Music v${widget.release.version}'),
+            Text('KUNO v${widget.release.version}'),
             const SizedBox(height: 8),
             Container(
               height: 250,
@@ -194,7 +194,7 @@ class _WindowsUpdateDialogState extends State<_WindowsUpdateDialog> {
         ),
         M3ETextButton(
           onPressed: _installing ? null : () => openUpdateWebPage(updateOfficialWebsiteUrl),
-          child: const Text('官网'),
+          child: const Text('发布页'),
         ),
         if (_downloading)
           M3ETextButton(

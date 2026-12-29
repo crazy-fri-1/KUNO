@@ -120,7 +120,7 @@ String livePhotoFileName(String songLabel) {
   if (base.length > 44) {
     base = base.substring(0, 44).trim();
   }
-  return 'MD3Music_${base}_MP.jpg';
+  return 'KUNO_${base}_MP.jpg';
 }
 
 /// 静态卡片 RGBA 原始像素 → JPEG（q=92），作 Motion Photo 的 Primary 主图。
@@ -245,7 +245,7 @@ Future<String?> resolveLivePhotoAudioPath(Song song) async {
   }
 }
 
-/// 把组装好的 Motion Photo 字节保存进系统相册（复用图片保存通道：`Pictures/MD3Music`）。
+/// 把组装好的 Motion Photo 字节保存进系统相册（复用图片保存通道：`Pictures/KUNO`）。
 Future<String> saveLivePhotoBytes(Uint8List bytes, {required String fileName}) {
   return ImageGallerySaver.saveImageBytesToGallery(bytes, fileName: fileName);
 }

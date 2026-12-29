@@ -1,4 +1,4 @@
-name: Update GitHub Star Trend
+name: Update KUNO GitHub Star Trend
 on:
   schedule:
     - cron: "17 3 * * *"

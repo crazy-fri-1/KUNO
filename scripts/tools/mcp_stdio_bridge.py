@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把只支持 stdio 的 MCP 客户端接到 MD3Music 的 HTTP MCP 端点。
+"""把只支持 stdio 的 MCP 客户端接到 KUNO 的 HTTP MCP 端点。
 
 用法（Claude Desktop 的 mcpServers 配置）：
 {

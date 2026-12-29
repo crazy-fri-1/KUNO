@@ -170,7 +170,7 @@ void main() {
     // 通知投递是异步平台通道往返，等它落地再断言。
     await Future<void>.delayed(const Duration(milliseconds: 100));
     final post = notifyCalls.lastWhere((c) => c['method'] == 'post');
-    expect((post['args'] as Map)['title'], 'MD3Music · MCP 调用');
+    expect((post['args'] as Map)['title'], 'KUNO · MCP 调用');
     expect((post['args'] as Map)['body'], contains('md3_play_song'));
     expect((post['args'] as Map)['body'], contains('成功'));
     await service.dispose();

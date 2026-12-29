@@ -1,25 +1,33 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:md3music/modules/update/github_release_client.dart';
 import 'package:md3music/modules/update/release_info.dart';
+import 'package:md3music/modules/update/update_web_links.dart';
 
 void main() {
-  test('仓库地址为唯一来源常量', () {
+  test('仓库地址与更新网页入口均指向 KUNO 当前仓库', () {
+    expect(GithubReleaseClient.owner, 'crazy-fri-1');
+    expect(GithubReleaseClient.repo, 'KUNO');
     expect(
       GithubReleaseClient.apiLatestUri.toString(),
-      'https://api.github.com/repos/zzyoxml/md3Music/releases/latest',
+      'https://api.github.com/repos/crazy-fri-1/KUNO/releases/latest',
     );
     expect(
       GithubReleaseClient.htmlLatestUri.toString(),
-      'https://github.com/zzyoxml/md3Music/releases/latest',
+      'https://github.com/crazy-fri-1/KUNO/releases/latest',
     );
-    expect(GithubReleaseClient.userAgent, isNotEmpty);
+    expect(GithubReleaseClient.userAgent, 'KUNO');
+    expect(updateProjectUrl, 'https://github.com/crazy-fri-1/KUNO');
+    expect(
+      updateOfficialWebsiteUrl,
+      'https://github.com/crazy-fri-1/KUNO/releases',
+    );
   });
 
   group('parseTagFromRedirectLocation', () {
     test('标准 Location 解析出 tag', () {
       expect(
         parseTagFromRedirectLocation(
-          'https://github.com/zzyoxml/md3Music/releases/tag/v5.6.5',
+          'https://github.com/crazy-fri-1/KUNO/releases/tag/v5.6.5',
         ),
         'v5.6.5',
       );
@@ -28,7 +36,7 @@ void main() {
     test('容忍查询串与锚点', () {
       expect(
         parseTagFromRedirectLocation(
-          'https://github.com/zzyoxml/md3Music/releases/tag/v5.6.5?x=1',
+          'https://github.com/crazy-fri-1/KUNO/releases/tag/v5.6.5?x=1',
         ),
         'v5.6.5',
       );
@@ -39,13 +47,13 @@ void main() {
       expect(parseTagFromRedirectLocation(''), isNull);
       expect(
         parseTagFromRedirectLocation(
-          'https://github.com/zzyoxml/md3Music/releases',
+          'https://github.com/crazy-fri-1/KUNO/releases',
         ),
         isNull,
       );
       expect(
         parseTagFromRedirectLocation(
-          'https://github.com/zzyoxml/md3Music/releases/tag/',
+          'https://github.com/crazy-fri-1/KUNO/releases/tag/',
         ),
         isNull,
       );
@@ -56,7 +64,7 @@ void main() {
     test('剥离 v 前缀得到展示版本号', () {
       final info = ReleaseInfo.fromTag(
         tagName: 'v5.6.5',
-        htmlUrl: 'https://github.com/zzyoxml/md3Music/releases/tag/v5.6.5',
+        htmlUrl: 'https://github.com/crazy-fri-1/KUNO/releases/tag/v5.6.5',
       );
       expect(info.tagName, 'v5.6.5');
       expect(info.version, '5.6.5');
