@@ -1,0 +1,38 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+**/build/
+flutter/ephemeral/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Android / Gradle
+**/local.properties
+**/key.properties
+**/keystore.properties
+**/*.keystore
+**/*.jks
+**/.gradle/
+**/captures/
+**/GeneratedPluginRegistrant.java
+**/.cxx/
+
+# Rust
+target/
+**/target/
+
+# CMake / native intermediate outputs
+**/CMakeFiles/
+**/cmake_install.cmake
